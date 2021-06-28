@@ -75,7 +75,7 @@ configinc = include_directories('.')
 cc = meson.get_compiler('c')
 dl_dep = cc.find_library('dl', required : false)
 
-libdrm_dep = dependency('libdrm', version : '>= 2.4.60')
+libdrm_dep = dependency('libdrm', version : '>= 2.4.60', required: false)
 
 WITH_DRM = not get_option('disable_drm')
 
@@ -110,6 +110,12 @@ if get_option('with_wayland') != 'no'
   WITH_WAYLAND = wayland_dep.found()
 endif
 
+WITH_MAGMA = false
+if get_option('with_magma') == 'yes'
+  WITH_MAGMA = true
+  libmagma_dep = dependency('magma', version : '>= 1.0', required: true)
+endif
+
 va_c_args = []
 if get_option('enable_va_messaging')
   va_c_args += ['-DENABLE_VA_MESSAGING=1']
@@ -120,8 +126,8 @@ if cc.has_argument('-fvisibility=hidden')
   va_c_args += ['-DHAVE_GNUC_VISIBILITY_ATTRIBUTE']
 endif
 
-if (not WITH_DRM and not WITH_X11 and not WITH_WAYLAND)
-  error('Please install at least one backend dev files (DRM, X11, Wayland)')
+if (not WITH_DRM and not WITH_X11 and not WITH_WAYLAND and not WITH_MAGMA)
+  error('Please install at least one backend dev files (DRM, X11, Wayland, Magma)')
 endif
 
 subdir('va')
