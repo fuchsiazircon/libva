@@ -110,6 +110,12 @@ if get_option('with_wayland') != 'no'
   WITH_WAYLAND = wayland_dep.found()
 endif
 
+WITH_MAGMA = false
+if get_option('with_magma') == 'yes'
+  WITH_MAGMA = true
+  libmagma_dep = dependency('magma', version : '>= 1.0', required: true)
+endif
+
 va_c_args = []
 if get_option('enable_va_messaging')
   va_c_args += ['-DENABLE_VA_MESSAGING=1']

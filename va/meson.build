@@ -256,3 +256,33 @@ if WITH_WAYLAND
     include_directories : configinc,
     dependencies : deps)
 endif
+
+if WITH_MAGMA
+  libva_magma_sources = [
+    'magma/va_magma.c',
+  ]
+
+  libva_magma_headers = [
+    'magma/va_magma.h',
+  ]
+  libva_magma_args = []
+
+  deps = [ libmagma_dep ]
+
+  install_headers(libva_magma_headers, subdir : 'va')
+
+  libva_magma = shared_library(
+    'va-magma',
+    sources : libva_magma_sources +
+              libva_magma_headers,
+    soversion : libva_lt_current,
+    version : libva_lt_version,
+    install : true,
+    c_args : libva_magma_args,
+    dependencies : deps + [ libva_dep ])
+
+  libva_magma_dep = declare_dependency(
+    link_with : libva_magma,
+    include_directories : configinc,
+    dependencies : deps)
+endif
