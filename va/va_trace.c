@@ -76,6 +76,9 @@ static pid_t va_gettid()
     return getthrid();
 #elif defined(__sun)
     return thr_self();
+#elif defined(__Fuchsia__)
+    // Not implemented; Fuchsia needs 64 bits for thread ID
+    return 0;
 #else
 #warning "Cannot get kernel thread identifier on this platform."
     return (intptr_t)pthread_self();
