@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b72868c7_500d4b88",
+        "filename": "fuchsia/gen_version.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5011
+      },
+      "writtenOn": "2022-01-24T23:33:01Z",
+      "side": 1,
+      "message": "remove trailing whitespaces",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 2
+      },
+      "revId": "5aa8b0a779a22c2163582fb98f407d006c254689",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
