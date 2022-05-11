@@ -403,6 +403,25 @@ static VAStatus va_getDriverNameByIndex(VADisplay dpy, char **driver_name, int c
 
 static char *va_getDriverPath(const char *driver_dir, const char *driver_name)
 {
+#if defined(__Fuchsia__)
+    // On Fuchsia, all drivers must be in /pkg/lib, and "." is not a valid
+    // path component to pass to dlopen.
+    if (strcmp(".", driver_dir) == 0) {
+        int n = snprintf(NULL, 0, "%s%s", driver_name, DRIVER_EXTENSION);
+        if (n < 0)
+            return NULL;
+        char *driver_path = (char *) malloc(n + 1);
+        if (!driver_path)
+            return NULL;
+        n = snprintf(driver_path, n + 1, "%s%s",
+                    driver_name, DRIVER_EXTENSION);
+        if (n < 0) {
+            free(driver_path);
+            return NULL;
+        }
+        return driver_path;
+    }
+#endif
     int n = snprintf(0, 0, "%s/%s%s", driver_dir, driver_name, DRIVER_EXTENSION);
     if (n < 0)
         return NULL;
