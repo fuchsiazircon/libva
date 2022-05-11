@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c628b290_1bc03c73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 62464
+      },
+      "writtenOn": "2022-05-11T18:45:50Z",
+      "side": 1,
+      "message": "LGTM with nit.",
+      "revId": "874e24bd19ceee68f9da387772e01a468df88664",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eb3588e_c7f0d998",
+        "filename": "va/va.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 62464
+      },
+      "writtenOn": "2022-05-11T18:45:50Z",
+      "side": 1,
+      "message": "nit: use `NULL` for pointers",
+      "range": {
+        "startLine": 410,
+        "startChar": 25,
+        "endLine": 410,
+        "endChar": 26
+      },
+      "revId": "874e24bd19ceee68f9da387772e01a468df88664",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
