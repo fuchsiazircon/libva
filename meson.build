@@ -116,6 +116,8 @@ if get_option('with_magma') == 'yes'
   libmagma_dep = dependency('magma', version : '>= 1.0', required: true)
 endif
 
+zircon_dep = cc.find_library('zircon', required: false)
+
 va_c_args = []
 if get_option('enable_va_messaging')
   va_c_args += ['-DENABLE_VA_MESSAGING=1']

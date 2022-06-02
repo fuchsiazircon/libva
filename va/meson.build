@@ -70,7 +70,7 @@ libva = shared_library(
   link_args : '-Wl,-version-script,' + libva_sym_path,
   link_depends : libva_sym,
   install : true,
-  dependencies : [ dl_dep ])
+  dependencies : [ dl_dep, zircon_dep ])
 
 libva_dep = declare_dependency(
   link_with : libva,
