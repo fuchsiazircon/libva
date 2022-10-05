@@ -26,7 +26,7 @@
 #define VA_MAGMA_H
 
 #include <va/va.h>
-#include <magma.h>
+#include <magma/magma.h>
 
 #ifdef __cplusplus
 extern "C" {
