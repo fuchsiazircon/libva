@@ -22,7 +22,7 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-#include "magma.h"
+#include "magma/magma.h"
 #include "sysdeps.h"
 #include "va_backend.h"
 #include "va_internal.h"
