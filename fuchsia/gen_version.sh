@@ -1,3 +1,4 @@
+#!/bin/sh
 # Copyright (c) 2022 Google Inc. All Rights Reserved.
 #
 # Permission is hereby granted, free of charge, to any person obtaining a
@@ -20,10 +21,8 @@
 # TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 # SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-#!/bin/sh
-
 libva_topdir="$1"
 version_h_in="$2"
 version_h_out="$3"
 
-sh $libva_topdir/build/gen_version.sh $libva_topdir $version_h_in > $version_h_out
+sh "$libva_topdir"/build/gen_version.sh "$libva_topdir" "$version_h_in" > "$version_h_out"
